@@ -8,6 +8,11 @@ What's New in dnspython
 
 * Add `dnssec_tool.py` example tool for DNSSEC operations.
 
+* Text output with the ``want_generic`` style no longer raises
+  ``dns.name.NeedAbsoluteNameOrOrigin`` for rdata with relative names, e.g. in
+  a zone loaded with ``relativize=True``.  The style's origin is now used to
+  make the names absolute in the generic wire data.
+
 * ``dns.grange.from_text()`` now raises ``dns.exception.SyntaxError`` for every
   malformed ``$GENERATE`` range.  A range with a second step, e.g.
   ``1-5/2/3``, was read as ``1-2/3``, so a zone file using it silently
